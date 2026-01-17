@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impostor Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .setup-screen, .game-screen, .reveal-screen {
+            display: none;
+        }
+
+        .setup-screen.active, .game-screen.active, .reveal-screen.active {
+            display: block;
+        }
+
+        .player-input {
+            margin-bottom: 15px;
+        }
+
+        .player-input input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .player-input input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .add-player-btn {
+            background: #48bb78;
+        }
+
+        .add-player-btn:hover {
+            background: #38a169;
+        }
+
+        .player-button {
+            margin-bottom: 10px;
+            background: #764ba2;
+        }
+
+        .player-button:hover {
+            background: #5d3a7f;
+        }
+
+        .reveal-screen {
+            text-align: center;
+        }
+
+        .role-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            color: white;
+        }
+
+        .role-card.non-impostor {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .role-card h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .word {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .instruction {
+            text-align: center;
+            color: #666;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .player-count {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: #718096;
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            background: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Impostor Game</h1>
+
+        <!-- Setup Screen -->
+        <div class="setup-screen active">
+            <p class="instruction">Enter player names (2-10 players)</p>
+            <div id="player-inputs">
+                <div class="player-input">
+                    <input type="text" placeholder="Player 1" id="player-1">
+                </div>
+                <div class="player-input">
+                    <input type="text" placeholder="Player 2" id="player-2">
+                </div>
+                <div class="player-input">
+                    <input type="text" placeholder="Player 3" id="player-3">
+                </div>
+            </div>
+            <button class="add-player-btn" onclick="addPlayerInput()">+ Add Player</button>
+            <button onclick="startGame()">Start Game</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="game-screen">
+            <p class="instruction">Each player: tap your name to see your role privately</p>
+            <p class="player-count" id="player-count"></p>
+            <div id="player-buttons"></div>
+            <button class="back-btn" onclick="resetGame()">New Game</button>
+        </div>
+
+        <!-- Reveal Screen -->
+        <div class="reveal-screen">
+            <div id="role-reveal"></div>
+            <button onclick="backToGame()">Back to Players</button>
+            <button class="back-btn" onclick="resetGame()">New Game</button>
+        </div>
+    </div>
+
+    <script>
+        const clashRoyaleWords = [
+            "Hog Rider", "Giant", "Goblin", "Skeleton Army", "Princess",
+            "Wizard", "Fireball", "Arrow", "Elixir", "Crown Tower",
+            "King Tower", "Golem", "P.E.K.K.A", "Sparky", "Miner",
+            "Lava Hound", "Balloon", "Freeze", "Rage", "Lightning",
+            "Rocket", "X-Bow", "Mortar", "Tesla", "Inferno Tower",
+            "Cannon", "Barbarians", "Archers", "Knight", "Valkyrie",
+            "Mini P.E.K.K.A", "Prince", "Dark Prince", "Baby Dragon", "Witch",
+            "Musketeer", "Mega Knight", "Electro Wizard", "Ice Wizard", "Log"
+        ];
+
+        let players = [];
+        let currentWord = "";
+        let impostorIndex = -1;
+        let playerInputCount = 3;
+
+        function addPlayerInput() {
+            if (playerInputCount >= 10) {
+                alert("Maximum 10 players allowed!");
+                return;
+            }
+
+            playerInputCount++;
+            const container = document.getElementById('player-inputs');
+            const div = document.createElement('div');
+            div.className = 'player-input';
+            div.innerHTML = `<input type="text" placeholder="Player ${playerInputCount}" id="player-${playerInputCount}">`;
+            container.appendChild(div);
+        }
+
+        function startGame() {
+            // Collect player names
+            players = [];
+            for (let i = 1; i <= playerInputCount; i++) {
+                const input = document.getElementById(`player-${i}`);
+                if (input && input.value.trim()) {
+                    players.push(input.value.trim());
+                }
+            }
+
+            if (players.length < 2) {
+                alert("You need at least 2 players to start!");
+                return;
+            }
+
+            // Select random word and impostor
+            currentWord = clashRoyaleWords[Math.floor(Math.random() * clashRoyaleWords.length)];
+            impostorIndex = Math.floor(Math.random() * players.length);
+
+            // Show game screen
+            document.querySelector('.setup-screen').classList.remove('active');
+            document.querySelector('.game-screen').classList.add('active');
+
+            // Create player buttons
+            const buttonsContainer = document.getElementById('player-buttons');
+            buttonsContainer.innerHTML = '';
+            players.forEach((player, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'player-button';
+                btn.textContent = player;
+                btn.onclick = () => revealRole(index);
+                buttonsContainer.appendChild(btn);
+            });
+
+            document.getElementById('player-count').textContent =
+                `${players.length} players • 1 impostor • ${players.length - 1} know the word`;
+        }
+
+        function revealRole(playerIndex) {
+            const isImpostor = playerIndex === impostorIndex;
+            const revealDiv = document.getElementById('role-reveal');
+
+            if (isImpostor) {
+                revealDiv.innerHTML = `
+                    <div class="role-card">
+                        <h2>${players[playerIndex]}</h2>
+                        <h1>YOU ARE THE</h1>
+                        <div class="word">IMPOSTOR</div>
+                        <p>You don't know the secret word. Try to blend in and figure out what it is without getting caught!</p>
+                    </div>
+                `;
+            } else {
+                revealDiv.innerHTML = `
+                    <div class="role-card non-impostor">
+                        <h2>${players[playerIndex]}</h2>
+                        <h1>YOUR WORD IS</h1>
+                        <div class="word">${currentWord}</div>
+                        <p>You know the word! Find the impostor who doesn't know it.</p>
+                    </div>
+                `;
+            }
+
+            document.querySelector('.game-screen').classList.remove('active');
+            document.querySelector('.reveal-screen').classList.add('active');
+        }
+
+        function backToGame() {
+            document.querySelector('.reveal-screen').classList.remove('active');
+            document.querySelector('.game-screen').classList.add('active');
+        }
+
+        function resetGame() {
+            document.querySelector('.game-screen').classList.remove('active');
+            document.querySelector('.reveal-screen').classList.remove('active');
+            document.querySelector('.setup-screen').classList.add('active');
+
+            // Keep player names loaded - no need to clear input values
+        }
+    </script>
+</body>
+</html>
