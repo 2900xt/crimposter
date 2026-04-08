@@ -151,6 +151,61 @@
         .back-btn:hover {
             background: #4a5568;
         }
+
+        /* Category selector */
+        .category-selector {
+            margin: 16px 0;
+        }
+
+        .category-selector label {
+            display: block;
+            font-size: 15px;
+            font-weight: bold;
+            color: #4a4a6a;
+            margin-bottom: 8px;
+        }
+
+        #category-select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            color: #333;
+            background: white;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23667eea' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        #category-select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        /* Active category badge */
+        #active-category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 8px;
+        }
     </style>
 </head>
 <body>
@@ -172,11 +227,20 @@
                 </div>
             </div>
             <button class="add-player-btn" onclick="addPlayerInput()">+ Add Player</button>
+
+            <div class="category-selector">
+                <label for="category-select">Choose a Category</label>
+                <select id="category-select"></select>
+            </div>
+
             <button onclick="startGame()">Start Game</button>
         </div>
 
         <!-- Game Screen -->
         <div class="game-screen">
+            <div class="game-header">
+                <span id="active-category-badge"></span>
+            </div>
             <p class="instruction">Each player: tap your name to see your role privately</p>
             <p class="player-count" id="player-count"></p>
             <div id="player-buttons"></div>
@@ -192,16 +256,83 @@
     </div>
 
     <script>
-        const clashRoyaleWords = [
-            "Hog Rider", "Giant", "Goblin", "Skeleton Army", "Princess",
-            "Wizard", "Fireball", "Arrow", "Elixir", "Crown Tower",
-            "King Tower", "Golem", "P.E.K.K.A", "Sparky", "Miner",
-            "Lava Hound", "Balloon", "Freeze", "Rage", "Lightning",
-            "Rocket", "X-Bow", "Mortar", "Tesla", "Inferno Tower",
-            "Cannon", "Barbarians", "Archers", "Knight", "Valkyrie",
-            "Mini P.E.K.K.A", "Prince", "Dark Prince", "Baby Dragon", "Witch",
-            "Musketeer", "Mega Knight", "Electro Wizard", "Ice Wizard", "Log"
-        ];
+        const WORD_CATEGORIES = {
+            'Clash Royale': [
+                'Hog Rider', 'Giant', 'Goblin', 'Skeleton Army', 'Princess',
+                'Wizard', 'Fireball', 'Arrow', 'Elixir', 'Crown Tower',
+                'King Tower', 'Golem', 'P.E.K.K.A', 'Sparky', 'Miner',
+                'Lava Hound', 'Balloon', 'Freeze', 'Rage', 'Lightning',
+                'Rocket', 'X-Bow', 'Mortar', 'Tesla', 'Inferno Tower',
+                'Cannon', 'Barbarians', 'Archers', 'Knight', 'Valkyrie',
+                'Mini P.E.K.K.A', 'Prince', 'Dark Prince', 'Baby Dragon', 'Witch',
+                'Musketeer', 'Mega Knight', 'Electro Wizard', 'Ice Wizard', 'Log'
+            ],
+            'Food & Drink': [
+                'Pizza', 'Sushi', 'Tacos', 'Burger', 'Ramen',
+                'Pasta', 'Steak', 'Salad', 'Burrito', 'Sandwich',
+                'Croissant', 'Waffle', 'Pancake', 'Donut', 'Cheesecake',
+                'Ice Cream', 'Smoothie', 'Lemonade', 'Espresso', 'Hot Chocolate',
+                'Fried Chicken', 'Dumplings', 'Spring Roll', 'Curry', 'Pho',
+                'Fish and Chips', 'Nachos', 'Quesadilla', 'Gyro', 'Falafel',
+                'Lasagna', 'Risotto', 'Tiramisu', 'Creme Brulee', 'Macarons',
+                'Boba Tea', 'Milkshake', 'Mojito', 'Margarita', 'Latte',
+                'Grilled Cheese', 'Chili', 'Clam Chowder', 'Paella', 'Fondue'
+            ],
+            'Animals': [
+                'Elephant', 'Penguin', 'Giraffe', 'Dolphin', 'Cheetah',
+                'Gorilla', 'Polar Bear', 'Flamingo', 'Kangaroo', 'Koala',
+                'Peacock', 'Toucan', 'Meerkat', 'Sloth', 'Axolotl',
+                'Platypus', 'Narwhal', 'Octopus', 'Chameleon', 'Pangolin',
+                'Snow Leopard', 'Red Panda', 'Capybara', 'Quokka', 'Mantis Shrimp',
+                'Bald Eagle', 'Great White Shark', 'Blue Whale', 'Komodo Dragon', 'Jaguar',
+                'Ocelot', 'Wolverine', 'Tasmanian Devil', 'Armadillo', 'Porcupine',
+                'Hummingbird', 'Peregrine Falcon', 'Sea Otter', 'Manta Ray', 'Clownfish',
+                'Hyena', 'Mandrill', 'Tapir', 'Binturong', 'Okapi'
+            ],
+            'Movies & TV': [
+                'Titanic', 'Avatar', 'Friends', 'Interstellar', 'The Matrix',
+                'Inception', 'Breaking Bad', 'Game of Thrones', 'The Office', 'Stranger Things',
+                'Avengers', 'Star Wars', 'Jurassic Park', 'The Lion King', 'Shrek',
+                'Harry Potter', 'Lord of the Rings', 'Pulp Fiction', 'The Godfather', 'Forrest Gump',
+                'The Dark Knight', 'Toy Story', 'Finding Nemo', 'Up', 'Inside Out',
+                'Black Mirror', 'Westworld', 'Squid Game', 'Narcos', 'The Crown',
+                'Seinfeld', 'The Simpsons', 'South Park', 'Rick and Morty', 'Futurama',
+                'Parasite', 'Everything Everywhere All at Once', 'Get Out', 'Knives Out', 'Dune',
+                'Ted Lasso', 'Succession', 'Peaky Blinders', 'Ozark', 'Mindhunter'
+            ],
+            'Sports': [
+                'Soccer', 'Tennis', 'Basketball', 'Baseball', 'American Football',
+                'Swimming', 'Gymnastics', 'Boxing', 'Wrestling', 'Volleyball',
+                'Golf', 'Cricket', 'Rugby', 'Hockey', 'Cycling',
+                'Archery', 'Fencing', 'Judo', 'Karate', 'Taekwondo',
+                'Surfing', 'Skateboarding', 'Snowboarding', 'Skiing', 'Rock Climbing',
+                'Table Tennis', 'Badminton', 'Handball', 'Water Polo', 'Rowing',
+                'Triathlon', 'Marathon', 'Pole Vault', 'Javelin', 'Discus',
+                'Curling', 'Bobsled', 'Biathlon', 'Equestrian', 'Sailing',
+                'Lacrosse', 'Ultimate Frisbee', 'Squash', 'Racquetball', 'Darts'
+            ],
+            'Tech & Gadgets': [
+                'iPhone', 'Laptop', 'Drone', 'Smartwatch', 'Bluetooth Speaker',
+                'VR Headset', 'Electric Car', 'Solar Panel', 'Robot Vacuum', '3D Printer',
+                'Gaming Console', 'Tablet', 'Smart TV', 'Wireless Earbuds', 'Smart Home Hub',
+                'Action Camera', 'Dashcam', 'E-Reader', 'Projector', 'Mechanical Keyboard',
+                'Standing Desk', 'Monitor', 'Graphics Card', 'CPU', 'SSD',
+                'Webcam', 'Microphone', 'Ring Light', 'Power Bank', 'Wireless Charger',
+                'Smart Lock', 'Security Camera', 'Mesh WiFi', 'NAS Drive', 'Raspberry Pi',
+                'Fitness Tracker', 'Smart Scale', 'Air Purifier', 'Smart Thermostat', 'LED Strip',
+                'Digital Camera', 'Gimbal', 'Streaming Stick', 'Game Controller', 'Drawing Tablet'
+            ],
+            'Random Mix': []
+        };
+
+        // Populate the category select dropdown
+        const categorySelect = document.getElementById('category-select');
+        Object.keys(WORD_CATEGORIES).forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat;
+            option.textContent = cat;
+            categorySelect.appendChild(option);
+        });
 
         let players = [];
         let currentWord = "";
@@ -237,13 +368,27 @@
                 return;
             }
 
+            // Determine word pool from selected category
+            const selectedCategory = document.getElementById('category-select').value;
+            let wordPool;
+            if (selectedCategory === 'Random Mix') {
+                wordPool = Object.entries(WORD_CATEGORIES)
+                    .filter(([cat]) => cat !== 'Random Mix')
+                    .flatMap(([, words]) => words);
+            } else {
+                wordPool = WORD_CATEGORIES[selectedCategory];
+            }
+
             // Select random word and impostor
-            currentWord = clashRoyaleWords[Math.floor(Math.random() * clashRoyaleWords.length)];
+            currentWord = wordPool[Math.floor(Math.random() * wordPool.length)];
             impostorIndex = Math.floor(Math.random() * players.length);
 
             // Show game screen
             document.querySelector('.setup-screen').classList.remove('active');
             document.querySelector('.game-screen').classList.add('active');
+
+            // Update active category badge
+            document.getElementById('active-category-badge').textContent = selectedCategory;
 
             // Create player buttons
             const buttonsContainer = document.getElementById('player-buttons');
