@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impostor Game</title>
+    <title>Impostor Game — Valorant Edition</title>
     <style>
         * {
             margin: 0;
@@ -12,8 +12,8 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #ff4655 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -22,19 +22,32 @@
         }
 
         .container {
-            background: white;
+            background: #1f1f2e;
             border-radius: 20px;
             padding: 40px;
             max-width: 600px;
             width: 100%;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 70, 85, 0.3);
         }
 
         h1 {
-            color: #667eea;
+            color: #ff4655;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 6px;
             font-size: 2.5em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #ece8e1;
+            font-size: 0.85em;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            opacity: 0.7;
         }
 
         .setup-screen, .game-screen, .reveal-screen {
@@ -52,31 +65,40 @@
         .player-input input {
             width: 100%;
             padding: 12px;
-            border: 2px solid #ddd;
+            border: 2px solid #333;
             border-radius: 8px;
             font-size: 16px;
+            background: #2a2a3e;
+            color: #ece8e1;
+        }
+
+        .player-input input::placeholder {
+            color: #666;
         }
 
         .player-input input:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #ff4655;
         }
 
         button {
-            background: #667eea;
-            color: white;
+            background: #ff4655;
+            color: #ece8e1;
             border: none;
             padding: 15px 30px;
             border-radius: 8px;
             font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             cursor: pointer;
             width: 100%;
             margin-top: 10px;
-            transition: background 0.3s;
+            transition: background 0.2s, transform 0.1s;
         }
 
         button:hover {
-            background: #5568d3;
+            background: #cc2233;
         }
 
         button:active {
@@ -84,20 +106,23 @@
         }
 
         .add-player-btn {
-            background: #48bb78;
+            background: #2a6e4a;
         }
 
         .add-player-btn:hover {
-            background: #38a169;
+            background: #1e5238;
         }
 
         .player-button {
             margin-bottom: 10px;
-            background: #764ba2;
+            background: #2a2a3e;
+            border: 1px solid rgba(255, 70, 85, 0.4);
+            color: #ece8e1;
         }
 
         .player-button:hover {
-            background: #5d3a7f;
+            background: #ff4655;
+            border-color: #ff4655;
         }
 
         .reveal-screen {
@@ -105,20 +130,30 @@
         }
 
         .role-card {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: linear-gradient(135deg, #7b0d1e 0%, #ff4655 100%);
             padding: 40px;
             border-radius: 15px;
             margin: 30px 0;
-            color: white;
+            color: #ece8e1;
+            border: 1px solid rgba(255, 70, 85, 0.5);
         }
 
         .role-card.non-impostor {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            background: linear-gradient(135deg, #0d3b5e 0%, #1e90c8 100%);
+            border: 1px solid rgba(30, 144, 200, 0.5);
         }
 
         .role-card h2 {
             font-size: 2em;
             margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .role-card h1 {
+            color: #ece8e1;
+            font-size: 1.2em;
+            letter-spacing: 3px;
+            margin-bottom: 0;
         }
 
         .word {
@@ -126,36 +161,49 @@
             font-weight: bold;
             margin: 20px 0;
             padding: 20px;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
             border-radius: 10px;
+            letter-spacing: 2px;
+        }
+
+        .agent-role-badge {
+            display: inline-block;
+            font-size: 0.8em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            margin-bottom: 10px;
         }
 
         .instruction {
             text-align: center;
-            color: #666;
+            color: #aaa;
             margin: 20px 0;
             font-style: italic;
         }
 
         .player-count {
             text-align: center;
-            color: #666;
+            color: #aaa;
             margin-bottom: 20px;
         }
 
         .back-btn {
-            background: #718096;
+            background: #3a3a4e;
             margin-top: 20px;
         }
 
         .back-btn:hover {
-            background: #4a5568;
+            background: #555;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Impostor Game</h1>
+        <p class="subtitle">Valorant Edition</p>
 
         <!-- Setup Screen -->
         <div class="setup-screen active">
@@ -177,7 +225,7 @@
 
         <!-- Game Screen -->
         <div class="game-screen">
-            <p class="instruction">Each player: tap your name to see your role privately</p>
+            <p class="instruction">Each player: tap your name to see your agent privately</p>
             <p class="player-count" id="player-count"></p>
             <div id="player-buttons"></div>
             <button class="back-btn" onclick="resetGame()">New Game</button>
@@ -192,19 +240,41 @@
     </div>
 
     <script>
-        const clashRoyaleWords = [
-            "Hog Rider", "Giant", "Goblin", "Skeleton Army", "Princess",
-            "Wizard", "Fireball", "Arrow", "Elixir", "Crown Tower",
-            "King Tower", "Golem", "P.E.K.K.A", "Sparky", "Miner",
-            "Lava Hound", "Balloon", "Freeze", "Rage", "Lightning",
-            "Rocket", "X-Bow", "Mortar", "Tesla", "Inferno Tower",
-            "Cannon", "Barbarians", "Archers", "Knight", "Valkyrie",
-            "Mini P.E.K.K.A", "Prince", "Dark Prince", "Baby Dragon", "Witch",
-            "Musketeer", "Mega Knight", "Electro Wizard", "Ice Wizard", "Log"
+        const valorantAgents = [
+            // Duelists
+            { name: "Jett",    role: "Duelist" },
+            { name: "Reyna",   role: "Duelist" },
+            { name: "Phoenix", role: "Duelist" },
+            { name: "Yoru",    role: "Duelist" },
+            { name: "Neon",    role: "Duelist" },
+            { name: "Iso",     role: "Duelist" },
+            { name: "Waylay",  role: "Duelist" },
+            // Controllers
+            { name: "Brimstone", role: "Controller" },
+            { name: "Viper",     role: "Controller" },
+            { name: "Omen",      role: "Controller" },
+            { name: "Astra",     role: "Controller" },
+            { name: "Harbor",    role: "Controller" },
+            { name: "Clove",     role: "Controller" },
+            // Initiators
+            { name: "Sova",    role: "Initiator" },
+            { name: "Breach",  role: "Initiator" },
+            { name: "Skye",    role: "Initiator" },
+            { name: "KAY/O",   role: "Initiator" },
+            { name: "Fade",    role: "Initiator" },
+            { name: "Gekko",   role: "Initiator" },
+            // Sentinels
+            { name: "Sage",      role: "Sentinel" },
+            { name: "Cypher",    role: "Sentinel" },
+            { name: "Killjoy",   role: "Sentinel" },
+            { name: "Chamber",   role: "Sentinel" },
+            { name: "Deadlock",  role: "Sentinel" },
+            { name: "Vyse",      role: "Sentinel" },
         ];
 
         let players = [];
         let currentWord = "";
+        let currentAgentRole = "";
         let impostorIndex = -1;
         let playerInputCount = 3;
 
@@ -237,8 +307,10 @@
                 return;
             }
 
-            // Select random word and impostor
-            currentWord = clashRoyaleWords[Math.floor(Math.random() * clashRoyaleWords.length)];
+            // Select a random Valorant agent and impostor
+            const picked = valorantAgents[Math.floor(Math.random() * valorantAgents.length)];
+            currentWord = picked.name;
+            currentAgentRole = picked.role;
             impostorIndex = Math.floor(Math.random() * players.length);
 
             // Show game screen
@@ -257,7 +329,7 @@
             });
 
             document.getElementById('player-count').textContent =
-                `${players.length} players • 1 impostor • ${players.length - 1} know the word`;
+                `${players.length} players • 1 impostor • ${players.length - 1} know the agent`;
         }
 
         function revealRole(playerIndex) {
@@ -270,16 +342,17 @@
                         <h2>${players[playerIndex]}</h2>
                         <h1>YOU ARE THE</h1>
                         <div class="word">IMPOSTOR</div>
-                        <p>You don't know the secret word. Try to blend in and figure out what it is without getting caught!</p>
+                        <p>You don't know the secret Valorant agent. Try to blend in and figure out who it is without getting caught!</p>
                     </div>
                 `;
             } else {
                 revealDiv.innerHTML = `
                     <div class="role-card non-impostor">
                         <h2>${players[playerIndex]}</h2>
-                        <h1>YOUR WORD IS</h1>
+                        <h1>YOUR AGENT IS</h1>
+                        <div class="agent-role-badge">${currentAgentRole}</div>
                         <div class="word">${currentWord}</div>
-                        <p>You know the word! Find the impostor who doesn't know it.</p>
+                        <p>You know the agent! Find the impostor who doesn't.</p>
                     </div>
                 `;
             }
