@@ -19,6 +19,11 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+            transition: background 0.5s;
+        }
+
+        body.valorant-theme {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         }
 
         .container {
@@ -28,13 +33,97 @@
             max-width: 600px;
             width: 100%;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.valorant-theme .container {
+            background: #1a1a2e;
+            color: #ece8e1;
         }
 
         h1 {
             color: #667eea;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 10px;
             font-size: 2.5em;
+            transition: color 0.3s;
+        }
+
+        body.valorant-theme h1 {
+            color: #ff4655;
+            font-family: 'Arial Black', Arial, sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ── Mode Selector ── */
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: auto;
+            margin: 0;
+        }
+
+        .mode-btn.clash {
+            background: #fff7e6;
+            color: #e07b00;
+            border-color: #f6ad00;
+        }
+
+        .mode-btn.clash.active, .mode-btn.clash:hover {
+            background: #f6ad00;
+            color: white;
+        }
+
+        .mode-btn.valorant {
+            background: #fff0f1;
+            color: #c0273a;
+            border-color: #ff4655;
+        }
+
+        .mode-btn.valorant.active, .mode-btn.valorant:hover {
+            background: #ff4655;
+            color: white;
+        }
+
+        body.valorant-theme .mode-btn.clash {
+            background: #2a2a3e;
+            color: #f6ad00;
+            border-color: #f6ad00;
+        }
+
+        body.valorant-theme .mode-btn.clash:hover {
+            background: #f6ad00;
+            color: #1a1a2e;
+        }
+
+        body.valorant-theme .mode-btn.valorant {
+            background: #2a1a1e;
+            color: #ff4655;
+            border-color: #ff4655;
+        }
+
+        body.valorant-theme .mode-btn.valorant.active,
+        body.valorant-theme .mode-btn.valorant:hover {
+            background: #ff4655;
+            color: white;
         }
 
         .setup-screen, .game-screen, .reveal-screen {
@@ -55,11 +144,26 @@
             border: 2px solid #ddd;
             border-radius: 8px;
             font-size: 16px;
+            transition: border-color 0.3s, background 0.3s, color 0.3s;
         }
 
         .player-input input:focus {
             outline: none;
             border-color: #667eea;
+        }
+
+        body.valorant-theme .player-input input {
+            background: #2a2a3e;
+            border-color: #444466;
+            color: #ece8e1;
+        }
+
+        body.valorant-theme .player-input input::placeholder {
+            color: #888;
+        }
+
+        body.valorant-theme .player-input input:focus {
+            border-color: #ff4655;
         }
 
         button {
@@ -83,12 +187,28 @@
             transform: scale(0.98);
         }
 
+        body.valorant-theme button {
+            background: #ff4655;
+        }
+
+        body.valorant-theme button:hover {
+            background: #c0273a;
+        }
+
         .add-player-btn {
             background: #48bb78;
         }
 
         .add-player-btn:hover {
             background: #38a169;
+        }
+
+        body.valorant-theme .add-player-btn {
+            background: #2ecc71;
+        }
+
+        body.valorant-theme .add-player-btn:hover {
+            background: #27ae60;
         }
 
         .player-button {
@@ -98,6 +218,15 @@
 
         .player-button:hover {
             background: #5d3a7f;
+        }
+
+        body.valorant-theme .player-button {
+            background: #2a1a2e;
+            border: 1px solid #ff4655;
+        }
+
+        body.valorant-theme .player-button:hover {
+            background: #3d1a26;
         }
 
         .reveal-screen {
@@ -114,6 +243,32 @@
 
         .role-card.non-impostor {
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        /* Valorant-themed role cards */
+        .role-card.valorant-impostor {
+            background: linear-gradient(135deg, #1a0a0a 0%, #3d0b0b 50%, #ff4655 100%);
+            border: 2px solid #ff4655;
+            box-shadow: 0 0 30px rgba(255, 70, 85, 0.5);
+        }
+
+        .role-card.valorant-agent {
+            background: linear-gradient(135deg, #0a0a1a 0%, #0b1a2e 50%, #00c8d4 100%);
+            border: 2px solid #00c8d4;
+            box-shadow: 0 0 30px rgba(0, 200, 212, 0.4);
+        }
+
+        /* Agent badge shown in Valorant agent card */
+        .agent-role-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.75em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
         .role-card h2 {
@@ -135,12 +290,22 @@
             color: #666;
             margin: 20px 0;
             font-style: italic;
+            transition: color 0.3s;
+        }
+
+        body.valorant-theme .instruction {
+            color: #aaa;
         }
 
         .player-count {
             text-align: center;
             color: #666;
             margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        body.valorant-theme .player-count {
+            color: #aaa;
         }
 
         .back-btn {
@@ -151,11 +316,50 @@
         .back-btn:hover {
             background: #4a5568;
         }
+
+        body.valorant-theme .back-btn {
+            background: #2a2a3e;
+            border: 1px solid #555577;
+        }
+
+        body.valorant-theme .back-btn:hover {
+            background: #3a3a5e;
+        }
+
+        /* Valorant mode badge next to title */
+        .mode-badge {
+            display: inline-block;
+            font-size: 0.38em;
+            vertical-align: middle;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #f6ad00;
+            color: white;
+            margin-left: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        body.valorant-theme .mode-badge {
+            background: #ff4655;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Impostor Game</h1>
+        <h1>Impostor Game <span class="mode-badge" id="mode-badge">Clash Royale</span></h1>
+
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn clash active" id="clash-btn" onclick="setMode('clash')">
+                ⚔️ Clash Royale Cards
+            </button>
+            <button class="mode-btn valorant" id="valorant-btn" onclick="setMode('valorant')">
+                🎯 Valorant Agents
+            </button>
+        </div>
 
         <!-- Setup Screen -->
         <div class="setup-screen active">
@@ -203,10 +407,64 @@
             "Musketeer", "Mega Knight", "Electro Wizard", "Ice Wizard", "Log"
         ];
 
+        // Valorant agents with their roles (role shown as a badge hint on the card)
+        const valorantAgents = [
+            { name: "Brimstone",  role: "Controller"  },
+            { name: "Viper",      role: "Controller"  },
+            { name: "Omen",       role: "Controller"  },
+            { name: "Astra",      role: "Controller"  },
+            { name: "Harbor",     role: "Controller"  },
+            { name: "Clove",      role: "Controller"  },
+            { name: "Sova",       role: "Initiator"   },
+            { name: "Breach",     role: "Initiator"   },
+            { name: "Skye",       role: "Initiator"   },
+            { name: "KAY/O",      role: "Initiator"   },
+            { name: "Fade",       role: "Initiator"   },
+            { name: "Gekko",      role: "Initiator"   },
+            { name: "Tejo",       role: "Initiator"   },
+            { name: "Cypher",     role: "Sentinel"    },
+            { name: "Killjoy",    role: "Sentinel"    },
+            { name: "Sage",       role: "Sentinel"    },
+            { name: "Chamber",    role: "Sentinel"    },
+            { name: "Deadlock",   role: "Sentinel"    },
+            { name: "Vyse",       role: "Sentinel"    },
+            { name: "Phoenix",    role: "Duelist"     },
+            { name: "Jett",       role: "Duelist"     },
+            { name: "Reyna",      role: "Duelist"     },
+            { name: "Raze",       role: "Duelist"     },
+            { name: "Yoru",       role: "Duelist"     },
+            { name: "Neon",       role: "Duelist"     },
+            { name: "Iso",        role: "Duelist"     },
+            { name: "Waylay",     role: "Duelist"     },
+        ];
+
+        let currentMode = 'clash'; // 'clash' | 'valorant'
         let players = [];
         let currentWord = "";
+        let currentAgentRole = ""; // used in Valorant mode
         let impostorIndex = -1;
         let playerInputCount = 3;
+
+        function setMode(mode) {
+            currentMode = mode;
+
+            const body = document.body;
+            const clashBtn  = document.getElementById('clash-btn');
+            const valorantBtn = document.getElementById('valorant-btn');
+            const badge = document.getElementById('mode-badge');
+
+            if (mode === 'valorant') {
+                body.classList.add('valorant-theme');
+                clashBtn.classList.remove('active');
+                valorantBtn.classList.add('active');
+                badge.textContent = 'Valorant';
+            } else {
+                body.classList.remove('valorant-theme');
+                valorantBtn.classList.remove('active');
+                clashBtn.classList.add('active');
+                badge.textContent = 'Clash Royale';
+            }
+        }
 
         function addPlayerInput() {
             if (playerInputCount >= 10) {
@@ -237,8 +495,15 @@
                 return;
             }
 
-            // Select random word and impostor
-            currentWord = clashRoyaleWords[Math.floor(Math.random() * clashRoyaleWords.length)];
+            // Select random word/agent and impostor
+            if (currentMode === 'valorant') {
+                const picked = valorantAgents[Math.floor(Math.random() * valorantAgents.length)];
+                currentWord = picked.name;
+                currentAgentRole = picked.role;
+            } else {
+                currentWord = clashRoyaleWords[Math.floor(Math.random() * clashRoyaleWords.length)];
+                currentAgentRole = "";
+            }
             impostorIndex = Math.floor(Math.random() * players.length);
 
             // Show game screen
@@ -264,24 +529,47 @@
             const isImpostor = playerIndex === impostorIndex;
             const revealDiv = document.getElementById('role-reveal');
 
-            if (isImpostor) {
-                revealDiv.innerHTML = `
-                    <div class="role-card">
-                        <h2>${players[playerIndex]}</h2>
-                        <h1>YOU ARE THE</h1>
-                        <div class="word">IMPOSTOR</div>
-                        <p>You don't know the secret word. Try to blend in and figure out what it is without getting caught!</p>
-                    </div>
-                `;
+            if (currentMode === 'valorant') {
+                if (isImpostor) {
+                    revealDiv.innerHTML = `
+                        <div class="role-card valorant-impostor">
+                            <h2>${players[playerIndex]}</h2>
+                            <h1>YOU ARE THE</h1>
+                            <div class="word">IMPOSTOR</div>
+                            <p>You don't know the secret Valorant agent. Try to blend in and figure out who it is without getting caught!</p>
+                        </div>
+                    `;
+                } else {
+                    revealDiv.innerHTML = `
+                        <div class="role-card valorant-agent">
+                            <h2>${players[playerIndex]}</h2>
+                            <div class="agent-role-tag">${currentAgentRole}</div>
+                            <h1>YOUR AGENT IS</h1>
+                            <div class="word">${currentWord}</div>
+                            <p>You know the agent! Find the impostor who doesn't.</p>
+                        </div>
+                    `;
+                }
             } else {
-                revealDiv.innerHTML = `
-                    <div class="role-card non-impostor">
-                        <h2>${players[playerIndex]}</h2>
-                        <h1>YOUR WORD IS</h1>
-                        <div class="word">${currentWord}</div>
-                        <p>You know the word! Find the impostor who doesn't know it.</p>
-                    </div>
-                `;
+                if (isImpostor) {
+                    revealDiv.innerHTML = `
+                        <div class="role-card">
+                            <h2>${players[playerIndex]}</h2>
+                            <h1>YOU ARE THE</h1>
+                            <div class="word">IMPOSTOR</div>
+                            <p>You don't know the secret word. Try to blend in and figure out what it is without getting caught!</p>
+                        </div>
+                    `;
+                } else {
+                    revealDiv.innerHTML = `
+                        <div class="role-card non-impostor">
+                            <h2>${players[playerIndex]}</h2>
+                            <h1>YOUR WORD IS</h1>
+                            <div class="word">${currentWord}</div>
+                            <p>You know the word! Find the impostor who doesn't know it.</p>
+                        </div>
+                    `;
+                }
             }
 
             document.querySelector('.game-screen').classList.remove('active');
