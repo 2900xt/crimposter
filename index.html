@@ -151,6 +151,43 @@
         .back-btn:hover {
             background: #4a5568;
         }
+
+        .player-btn-wrapper {
+            position: relative;
+            margin: 8px 0;
+        }
+
+        .seen-badge {
+            display: none;
+            background: #48bb78;
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 12px;
+            padding: 2px 8px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        button.seen {
+            opacity: 0.75;
+            cursor: pointer;
+        }
+
+        button.seen .player-name {
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .seen-progress {
+            text-align: center;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            padding: 8px 16px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+        }
     </style>
 </head>
 <body>
@@ -179,6 +216,7 @@
         <div class="game-screen">
             <p class="instruction">Each player: tap your name to see your role privately</p>
             <p class="player-count" id="player-count"></p>
+            <div id="seen-progress" class="seen-progress"></div>
             <div id="player-buttons"></div>
             <button class="back-btn" onclick="resetGame()">New Game</button>
         </div>
@@ -204,6 +242,7 @@
         ];
 
         let players = [];
+        let playersSeen = [];
         let currentWord = "";
         let impostorIndex = -1;
         let playerInputCount = 3;
@@ -245,19 +284,30 @@
             document.querySelector('.setup-screen').classList.remove('active');
             document.querySelector('.game-screen').classList.add('active');
 
+            // Initialize seen tracking
+            playersSeen = players.map(() => false);
+
             // Create player buttons
             const buttonsContainer = document.getElementById('player-buttons');
             buttonsContainer.innerHTML = '';
-            players.forEach((player, index) => {
+            players.forEach((player, i) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'player-btn-wrapper';
                 const btn = document.createElement('button');
                 btn.className = 'player-button';
-                btn.textContent = player;
-                btn.onclick = () => revealRole(index);
-                buttonsContainer.appendChild(btn);
+                btn.id = `player-btn-${i}`;
+                btn.innerHTML = `<span class="player-name">${player}</span><span class="seen-badge">✓ Ready</span>`;
+                btn.onclick = () => revealRole(i);
+                wrapper.appendChild(btn);
+                buttonsContainer.appendChild(wrapper);
             });
 
             document.getElementById('player-count').textContent =
                 `${players.length} players • 1 impostor • ${players.length - 1} know the word`;
+
+            document.getElementById('seen-progress').textContent =
+                `0 / ${players.length} players ready`;
+            document.getElementById('seen-progress').style.color = '';
         }
 
         function revealRole(playerIndex) {
@@ -286,6 +336,21 @@
 
             document.querySelector('.game-screen').classList.remove('active');
             document.querySelector('.reveal-screen').classList.add('active');
+
+            playersSeen[playerIndex] = true;
+            const btn = document.getElementById(`player-btn-${playerIndex}`);
+            btn.classList.add('seen');
+            btn.querySelector('.seen-badge').style.display = 'inline';
+
+            const seenCount = playersSeen.filter(Boolean).length;
+            const progressEl = document.getElementById('seen-progress');
+            if (seenCount === players.length) {
+                progressEl.textContent = `All players ready! Start discussing 🎉`;
+                progressEl.style.color = '#48bb78';
+            } else {
+                progressEl.textContent = `${seenCount} / ${players.length} players ready`;
+                progressEl.style.color = '';
+            }
         }
 
         function backToGame() {
