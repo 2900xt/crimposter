@@ -192,15 +192,13 @@
     </div>
 
     <script>
-        const clashRoyaleWords = [
-            "Hog Rider", "Giant", "Goblin", "Skeleton Army", "Princess",
-            "Wizard", "Fireball", "Arrow", "Elixir", "Crown Tower",
-            "King Tower", "Golem", "P.E.K.K.A", "Sparky", "Miner",
-            "Lava Hound", "Balloon", "Freeze", "Rage", "Lightning",
-            "Rocket", "X-Bow", "Mortar", "Tesla", "Inferno Tower",
-            "Cannon", "Barbarians", "Archers", "Knight", "Valkyrie",
-            "Mini P.E.K.K.A", "Prince", "Dark Prince", "Baby Dragon", "Witch",
-            "Musketeer", "Mega Knight", "Electro Wizard", "Ice Wizard", "Log"
+        const valorantAgents = [
+            "Brimstone", "Viper", "Omen", "Killjoy", "Cypher",
+            "Sova", "Sage", "Phoenix", "Jett", "Reyna",
+            "Raze", "Breach", "Skye", "Yoru", "Astra",
+            "KAY/O", "Chamber", "Neon", "Fade", "Harbor",
+            "Gekko", "Deadlock", "Iso", "Clove", "Vyse",
+            "Tejo", "Waylay", "Nano", "Bucky", "Bolt"
         ];
 
         let players = [];
@@ -238,7 +236,7 @@
             }
 
             // Select random word and impostor
-            currentWord = clashRoyaleWords[Math.floor(Math.random() * clashRoyaleWords.length)];
+            currentWord = valorantAgents[Math.floor(Math.random() * valorantAgents.length)];
             impostorIndex = Math.floor(Math.random() * players.length);
 
             // Show game screen
